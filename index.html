@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samuel Barbosa - Desarrollador Web</title>
+
+    <!-- Meta SEO básicas -->
+    <meta name="description"
+        content="Portafolio de Samuel Barbosa, desarrollador web con experiencia en HTML, CSS, JavaScript y PHP. Estudiante de Tecnología en Desarrollo de Aplicaciones Web y Móviles en UCompensar y Desarrollador Web en Chisgas." />
+    <meta name="author" content="Samuel Barbosa" />
+
+    <!-- CSS -->
+    <link rel="preload" href="css/normalize.css" as="style" />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="preload" href="css/styles.css" as="style" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        /* Matrix background canvas (full page, detrás del contenido) */
+        #matrix-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: var(--background);
+        }
+
+        /* Evita scroll horizontal por transformaciones del canvas */
+        html,
+        body {
+            overflow-x: hidden
+        }
+
+        /* Si el usuario prefiere reducir movimiento, ocultamos el efecto */
+        @media (prefers-reduced-motion: reduce) {
+            #matrix-bg {
+                display: none
+            }
+        }
+    </style>
+    <style>
+        /* === Hero centrado === */
+        .hero .contenido-hero.hero--center {
+            display: grid;
+            grid-template-columns: 1fr;
+            justify-items: center;
+            align-items: center;
+            text-align: center;
+            min-height: min(100vh, 820px);
+            padding-block: var(--spacing-xl)
+        }
+
+        .hero .hero-text {
+            max-width: clamp(320px, 80vw, 900px);
+            margin-inline: auto
+        }
+
+        .hero .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm)
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fondo animado estilo Matrix -->
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-circle"></div>
+            <p>Cargando portafolio...</p>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="contenedor">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1 class="logo-text">Samuel Barbosa <span class="accent">.</span></h1>
+                </div>
+                <nav class="navegacion-principal" id="nav">
+                    <a href="#inicio" class="nav-link active">Inicio</a>
+                    <a href="#sobre-mi" class="nav-link">Sobre Mí</a>
+                    <a href="#habilidades" class="nav-link">Habilidades</a>
+                    <a href="#portafolio" class="nav-link">Portafolio</a>
+                    <a href="#experiencia" class="nav-link">Experiencia</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </nav>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+        </div>
+
+        <div class="contenido-hero contenedor hero--center">
+            <div class="hero-text fade-in">
+                <p class="hero-greeting">¡Hola! Soy</p>
+                <h1 class="hero-title">
+                    <span class="highlight">Samuel Barbosa</span>
+                </h1>
+                <h2 class="hero-subtitle">Desarrollador Web (HTML, CSS, JS, PHP)</h2>
+                <p class="hero-description">
+                    Desarrollo sitios y aplicaciones web funcionales, accesibles y bien estructurados.
+                    Actualmente aporto en <strong>Chisgas</strong> como desarrollador web y estudio en
+                    <strong>UCompensar</strong>.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#portafolio" class="btn-primary">Ver Portafolio</a>
+                    <!-- TODO: Reemplaza href con tu CV real -->
+                    <a href="#contacto" class="btn-secondary">Contactar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+
+    <!-- Sobre Mí -->
+    <section class="sobre-mi section" id="sobre-mi">
+        <div class="contenedor">
+            <div class="section-header">
+                <h2 class="section-title">Sobre Mí</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="sobre-mi-content">
+                <div class="sobre-mi-text">
+                    <p class="intro-text">
+                        Soy desarrollador de software con experiencia en <strong>HTML</strong>, <strong>CSS</strong>,
+                        <strong>JavaScript</strong> y <strong>PHP</strong>.
+                        Me gusta transformar ideas en productos sencillos de usar y bien construidos.
+                    </p>
+                    <p>
+                        Desde <strong>junio de 2024</strong> trabajo como <strong>Desarrollador Web</strong> en
+                        <strong>Chisgas</strong>,
+                        donde participo en la maquetación, mejoras de interfaz y funcionalidades básicas en PHP.
+                        Paralelamente soy <strong>estudiante de Tecnología en Desarrollo de Aplicaciones Web y Móviles</strong> en
+                        <strong>UCompensar</strong>.
+                    </p>
+
+                    <!-- Pasatiempos / lado humano -->
+                    <div class="hobbies">
+                        <h3>Fuera del código</h3>
+                        <ul class="hobby-list">
+                            <li><i class="fas fa-gamepad"></i> Disfruto jugar videojuegos 
+                            </li>
+                            <li><i class="fas fa-music"></i> Practico guitarra</li>
+                        </ul>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3>5+</h3>
+                            <p>Proyectos y prácticas</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>1+</h3>
+                            <p>Años construyendo</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Ganas de aprender</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sobre-mi-skills">
+                    <h3>¿Por qué trabajar conmigo?</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <i class="fas fa-code"></i>
+                            <div>
+                                <h4>Código claro</h4>
+                                <p>Prefiero soluciones simples, semánticas y fáciles de mantener.</p>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-rocket"></i>
+                            <div>
+                                <h4>Enfoque en el usuario</h4>
+                                <p>Interfaz limpia, responsive y accesible desde el primer día.</p>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-handshake"></i>
+                            <div>
+                                <h4>Actitud y mejora continua</h4>
+                                <p>Comunicación honesta y aprendizaje constante para aportar más valor.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="habilidades section" id="habilidades">
+        <div class="contenedor">
+            <div class="section-header">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="skills-container">
+                <!-- Frontend -->
+                <div class="skills-category">
+                    <h3>Frontend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                            <h4>HTML5</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="90"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                            <h4>CSS3</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="85"></div>
+                            </div>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-js"></i></div>
+                            <h4>JavaScript</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="75"></div>
+                            </div>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+                            <h4>Bootstrap</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="80"></div>
+                            </div>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend / Herramientas -->
+                <div class="skills-category">
+                    <h3>Backend & Herramientas</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-php"></i></div>
+                            <h4>PHP</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="80"></div>
+                            </div>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fas fa-database"></i></div>
+                            <h4>MySQL</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="75"></div>
+                            </div>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                            <h4>Git</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="70"></div>
+                            </div>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon"><i class="fas fa-plug"></i></div>
+                            <h4>APIs REST</h4>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-skill="70"></div>
+                            </div>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section class="portafolio section" id="portafolio">
+        <div class="contenedor">
+            <div class="section-header">
+                <h2 class="section-title">Portafolio</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Proyecto: Chisgas -->
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="project-placeholder"><i class="fas fa-fire"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3>Chisgas</h3>
+                                <p>Desarrollo de páginas y módulos en PHP. Optimización de estilos y componentes.</p>
+                                <div class="portfolio-links">
+                                    <!-- TODO: agrega enlace real si existe -->
+                                    <a href="#" class="portfolio-link" aria-label="Ver proyecto"><i
+                                            class="fas fa-eye"></i></a>
+                                    <a href="#" class="portfolio-link" aria-label="Repositorio"><i
+                                            class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto: Portafolio personal -->
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="project-placeholder"><i class="fas fa-user"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3>Mi Portafolio</h3>
+                                <p>Sitio personal para mostrar habilidades, trayectoria y proyectos.</p>
+                                <div class="portfolio-links">
+                                    <a href="#" class="portfolio-link" aria-label="Ver proyecto"><i
+                                            class="fas fa-eye"></i></a>
+                                    <a href="https://github.com/SamuelBarb0" target="_blank" rel="noopener"
+                                        class="portfolio-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto: Gestor de tareas -->
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="project-placeholder"><i class="fas fa-list-check"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3>Task Manager</h3>
+                                <p>Aplicación sencilla para organizar tareas del día a día (JS + PHP).</p>
+                                <div class="portfolio-links">
+                                    <a href="#" class="portfolio-link" aria-label="Ver proyecto"><i
+                                            class="fas fa-eye"></i></a>
+                                    <a href="#" class="portfolio-link" aria-label="Repositorio"><i
+                                            class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto: Landing E-commerce -->
+                <div class="portfolio-item" data-category="ecommerce">
+                    <div class="portfolio-image">
+                        <div class="project-placeholder"><i class="fas fa-cart-shopping"></i></div>
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-content">
+                                <h3>Landing E-commerce</h3>
+                                <p>Landing responsiva con catálogo inicial, carrito básico y validaciones.</p>
+                                <div class="portfolio-links">
+                                    <a href="#" class="portfolio-link" aria-label="Ver proyecto"><i
+                                            class="fas fa-eye"></i></a>
+                                    <a href="#" class="portfolio-link" aria-label="Repositorio"><i
+                                            class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section class="experiencia section" id="experiencia">
+        <div class="contenedor">
+            <div class="section-header">
+                <h2 class="section-title">Experiencia</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Desarrollador Web</h3>
+                            <span class="timeline-date">Jun 2024 – Presente</span>
+                        </div>
+                        <h4>Chisgas</h4>
+                        <p>Implementación de vistas, componentes y ajustes de estilos. Apoyo en
+                            tareas de PHP y estructura de datos, siempre con enfoque responsive.</p>
+                        <div class="timeline-skills">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">PHP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Proyectos personales / freelance</h3>
+                            <span class="timeline-date">2024</span>
+                        </div>
+                        <h4>Autogestión</h4>
+                        <p>Práctica constante construyendo pequeñas aplicaciones, mejoras de UI y
+                            experimentos con formularios, validaciones y consumo de APIs.</p>
+                        <div class="timeline-skills">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Bootstrap</span>
+                            <span class="skill-tag">APIs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Formación Técnica</h3>
+                            <span class="timeline-date">2024 – Presente</span>
+                        </div>
+                        <h4>UCompensar</h4>
+                        <p>Estudiante de <strong>Tecnología en Desarrollo de Aplicaciones Web y Móviles</strong> con foco en fundamentos de
+                            programación, bases de datos y desarrollo web.</p>
+                        <div class="timeline-skills">
+                            <span class="skill-tag">Lógica</span>
+                            <span class="skill-tag">Bases de datos</span>
+                            <span class="skill-tag">Buenas prácticas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contacto section" id="contacto">
+        <div class="contenedor">
+            <div class="section-header">
+                <h2 class="section-title">Contacto</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">¿Tienes un reto web? ¡Hablemos!</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p><a href="mailto:sambarbosa66@gmail.com">sambarbosa66@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h3>Teléfono</h3>
+                            <p>3238150087</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h3>Ubicación</h3>
+                            <p>Bogotá, Colombia</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h3>Redes</h3>
+                        <div class="social-icons">
+                            <!-- TODO: Reemplaza LinkedIn cuando tengas URL -->
+                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://github.com/SamuelBarb0" target="_blank" rel="noopener" class="social-link"
+                                aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <!-- Puedes ocultar las que no uses -->
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" name="subject" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="contenedor">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Samuel Barbosa</h3>
+                    <p>Desarrollador web enfocado en construir interfaces limpias y efectivas.</p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/SamuelBarb0" target="_blank" rel="noopener"
+                            class="footer-social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="footer-social-link" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobre-mi">Sobre Mí</a></li>
+                        <li><a href="#habilidades">Habilidades</a></li>
+                        <li><a href="#portafolio">Portafolio</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Maquetación web</a></li>
+                        <li><a href="#">Integraciones básicas en PHP</a></li>
+                        <li><a href="#">Optimización de UI</a></li>
+                        <li><a href="#">Soporte y mantenimiento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> sambarbosa66@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> 3238150087</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Bogotá, Colombia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BARBO. Todos los derechos reservados.</p>
+                <p>5 Minutes Alone</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
